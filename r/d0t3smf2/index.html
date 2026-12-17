@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Рецепты кофе · Beanzen</title>
+  <title>Два рецепта для Pulsar от Кирилла Исаева · Beanzen</title>
+  <meta name="description" content="Как заварить 16 г кофе на 250 г воды в Pulsar. Рецепт для Sidamo Shanta от Sintonia и универсальный рецепт с иммерсионным блумом.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://brew.beanzen.ru/r/d0t3smf2/">
   <link rel="icon" href="/assets/appicon.png">
@@ -14,45 +15,304 @@
       font-weight: 200 800;
       font-display: swap;
     }
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: #fff;
+      margin: auto;
+      max-width: 76rem;
+      padding: 0 clamp(1rem, 4vw, 3rem);
+      font: 500 1rem/1.55 Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: #1c1c1e;
-      font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      text-align: center;
+      background: white;
     }
-    main { padding: 2rem 1.25rem; }
-    img { display: block; margin: 0 auto 0.875rem; border-radius: 23%; }
-    strong { font-size: 1.375rem; letter-spacing: -.035em; }
-    h1 {
-      margin: 2rem 0 1.25rem;
-      font-size: clamp(1.75rem, 6vw, 3rem);
-      line-height: 1.16;
-      letter-spacing: -.035em;
-      overflow-wrap: anywhere;
-    }
-    a {
-      display: inline-block;
-      padding: .75rem;
-      color: #005fcc;
-      font-weight: 600;
-      text-decoration: none;
-      text-underline-offset: .25em;
-    }
+    h1, h2, h3, p, dl, dd, ol { margin: 0; }
+    a { color: #005fcc; text-decoration: none; text-underline-offset: .2em; }
     a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 3px solid #007aff; outline-offset: 3px; }
+    a:focus-visible { outline: 3px solid #007aff; outline-offset: 4px; }
+    header, .brand, .intro, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    header { padding: 1.125rem 0; border-bottom: 1px solid #dedee4; flex-wrap: wrap; }
+    .brand { gap: .65rem; font-size: 1.375rem; font-weight: 750; letter-spacing: -.035em; color: inherit; }
+    .brand img { border-radius: 23%; }
+    .open { background: #06c; color: white; padding: .7rem 1.2rem; border-radius: 999px; font-weight: 700; }
+    .open:hover { background: #0052a3; text-decoration: none; }
+    .intro { padding: clamp(2rem, 4vw, 3.5rem) 0; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+    .author { display: inline-block; margin-top: .65rem; font-size: 1.125rem; font-weight: 650; }
+    .qr { display: block; }
+    .qr img { display: block; }
+    .recipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4.5rem); }
+    article { border-top: 2px solid #1c1c1e; padding-top: 1.25rem; }
+    .for { color: #58585e; font-size: .9375rem; font-weight: 600; }
+    h2 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1.25; letter-spacing: -.035em; margin: .3rem 0 1.25rem; }
+    dl { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding: 1rem 1.25rem; background: #f2f2f7; border-radius: 1rem; }
+    dt { font-size: .8125rem; color: #58585e; }
+    dd { font-weight: 750; font-size: 1.125rem; white-space: nowrap; }
+    ol { list-style: none; padding: .5rem 0 0; }
+    li { padding: 1.125rem 0; display: grid; grid-template-columns: 6.25rem 1fr; gap: .75rem; }
+    li + li { border-top: 1px solid #dedee4; }
+    .time { color: #005fcc; font-size: .9375rem; line-height: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 1.125rem; letter-spacing: -.02em; line-height: 1.75rem; }
+    li p { margin-top: .3rem; color: #48484a; }
+    .setup { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; background: #f2f2f7; border-radius: 1.25rem; margin-top: 1.5rem; padding: 1.5rem; }
+    .setup p { margin-top: .35rem; overflow-wrap: anywhere; }
+    .setup h3 { font-size: 1rem; }
+    .beans { padding-top: 1rem; border-top: 1px solid #dedee4; }
+    .beans p { color: #48484a; margin-top: .25rem; }
+    footer { padding: 1.75rem 0 2.5rem; font-size: .9375rem; flex-wrap: wrap; }
+    @media (max-width: 56rem) {
+      body { max-width: 42rem; }
+      .recipes, .setup { grid-template-columns: 1fr; }
+      .qr { display: none; }
+      h2 { font-size: clamp(1.375rem, 5.6vw, 1.75rem); }
+    }
+    @media (max-width: 30rem) {
+      header { gap: .375rem; padding: .875rem 0; }
+      .brand { font-size: 1.125rem; gap: .4rem; }
+      .brand img { width: 34px; height: 34px; }
+      .open { font-size: .84375rem; padding: .76rem .825rem; }
+      .setup { padding: 1.125rem; }
+      dl { padding: .875rem; gap: .25rem; }
+      dt { font-size: .75rem; }
+      dd { font-size: 1rem; }
+      li { grid-template-columns: 5.35rem 1fr; gap: .5rem; }
+      .time { font-size: .8125rem; }
+      li p { font-size: .9375rem; }
+    }
   </style>
 </head>
 <body>
+  <header>
+    <a class="brand" href="https://beanzen.ru/ru/"><img src="/assets/appicon.png" width="44" height="44" alt="">Beanzen</a>
+    <a class="open" href="beanzen://open?url=https%3A%2F%2Fbrew.beanzen.ru%2Fr%2Fd0t3smf2%2F">Открыть в Beanzen</a>
+  </header>
   <main>
-    <img src="/assets/appicon.png" width="88" height="88" alt="">
-    <strong>Beanzen</strong>
-    <h1>Здесь скоро<br>появятся рецепты</h1>
-    <a href="https://beanzen.ru/ru/">О приложении <span aria-hidden="true">→</span></a>
+    <div class="intro">
+      <div>
+        <h1>Два рецепта для Pulsar</h1>
+        <a class="author" href="https://t.me/jiyojiyo" rel="author noreferrer">Кирилл Исаев <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="qr" href="qr.png"><img src="qr.svg" width="123" height="123" alt="QR-код подборки для сканирования в Beanzen"></a>
+    </div>
+    <div class="recipes">
+      <article>
+        <p class="for">Для Sidamo Shanta от Sintonia</p>
+        <h2 lang="en">Kirill mass pulsar g.bloom</h2>
+        <dl>
+          <div><dt>Кофе</dt><dd>16 г</dd></div>
+          <div><dt>Вода</dt><dd>250 г</dd></div>
+          <div><dt>Температура</dt><dd>90 °C</dd></div>
+          <div><dt>Время</dt><dd>2:30</dd></div>
+        </dl>
+        <ol>
+          <li>
+            <span class="time">До старта</span>
+            <div><h3>Подготовка</h3><p>Подготовить фильтр, вставить колбу.</p></div>
+          </li>
+          <li>
+            <span class="time">0:00–0:50</span>
+            <div><h3>Блум до 48 г</h3><p>Вливаем спиралькой, чтобы получить чуть турбо. Не сушим после блума.</p></div>
+          </li>
+          <li>
+            <span class="time">0:50–1:15</span>
+            <div><h3>Вливание до 125 г</h3><p>Вливаем спиралькой, поддерживаем уровень воды на 1 см над кофейной кроватью, пока не дойдём до половины полного объёма. При дозе 16 г это примерно два вливания.</p></div>
+          </li>
+          <li>
+            <span class="time">1:25–1:40</span>
+            <div><h3>Вливание до 250 г</h3><p>Время указано примерное. На половине полного объёма ставим кран на 50 и доливаем до полного объёма. Финальное время можно подстроить клапаном по желанию.</p></div>
+          </li>
+        </ol>
+        <div class="beans">
+          <h3>Sidamo Shanta · Sintonia</h3>
+          <p>Эфиопия, эйрлум. Мытая обработка, средне-светлая обжарка.</p>
+        </div>
+      </article>
+      <article>
+        <p class="for">Универсальный рецепт</p>
+        <h2 lang="en">Kirill's Mass pulsar r.bloom</h2>
+        <dl>
+          <div><dt>Кофе</dt><dd>16 г</dd></div>
+          <div><dt>Вода</dt><dd>250 г</dd></div>
+          <div><dt>Температура</dt><dd>90–93 °C</dd></div>
+          <div><dt>Время</dt><dd>2:30</dd></div>
+        </dl>
+        <ol>
+          <li>
+            <span class="time">0:00–0:30</span>
+            <div><h3>Блум до 48 г</h3><p>Иммерсионный блум 30 секунд. Потом сливаем.</p></div>
+          </li>
+          <li>
+            <span class="time">0:30</span>
+            <div><h3>Пауза</h3><p>Ждём до 50–60-й секунды.</p></div>
+          </li>
+          <li>
+            <span class="time">1:00–1:15</span>
+            <div><h3>Вливание до 125 г</h3><p>Вливаем спиралькой, поддерживаем уровень воды на 1 см над кофейной кроватью, пока не дойдём до половины полного объёма. При дозе 16 г это примерно два вливания.</p></div>
+          </li>
+          <li>
+            <span class="time">1:25–1:40</span>
+            <div><h3>Вливание до 250 г</h3><p>Время указано примерное. На половине полного объёма ставим кран на 50 и доливаем до полного объёма. Финальное время можно подстроить клапаном по желанию.</p></div>
+          </li>
+        </ol>
+
+      </article>
+    </div>
+    <div class="setup">
+      <div>
+        <h3>Кофемолка для обоих рецептов</h3>
+        <p>yeh 98l · помол 14,5–15 по вкусу</p>
+      </div>
+      <div>
+        <h3>Вода для обоих рецептов</h3>
+        <p>25khco3 + 20mgcl2 + 5mgso4 + 10cacl2 + 2.5mg/l nacl</p>
+      </div>
+    </div>
   </main>
+  <footer>
+    <a href="https://beanzen.ru/ru/">О приложении</a>
+    <a href="qr.png" download="Beanzen-Pulsar.png">Скачать QR-код</a>
+  </footer>
+  <script id="beanzen-brew-profile" type="application/json">
+{
+  "schemaVersion": "0.7",
+  "recipes": [
+    {
+      "id": "01a283f2-cdd1-7661-97a9-2c18358c3438",
+      "name": "Kirill mass pulsar g.bloom",
+      "method": "filter",
+      "dose": 16,
+      "finalWeight": 250,
+      "brewTime": 150,
+      "steps": [
+        {
+          "action": "Подготовить фильтр, вставить колбу"
+        },
+        {
+          "time": 0,
+          "duration": 50,
+          "action": "bloom",
+          "target": {
+            "weight": 48
+          },
+          "comment": "Вливаем спиралькой, чтобы получить чуть турбо. Не сушим после блума."
+        },
+        {
+          "time": 50,
+          "duration": 25,
+          "action": "pour",
+          "target": {
+            "weight": 125
+          },
+          "comment": "Вливаем спиралькой, поддерживаем уровень воды на 1 см над кофейной кроватью, пока не дойдём до половины полного объёма. При дозе 16 г это примерно два вливания."
+        },
+        {
+          "time": 85,
+          "duration": 15,
+          "action": "pour",
+          "target": {
+            "weight": 250
+          },
+          "comment": "Время указано примерное. На половине полного объёма ставим кран на 50 и доливаем до полного объёма. Финальное время можно подстроить клапаном по желанию."
+        }
+      ],
+      "brewTemperature": 90,
+      "grinder": {
+        "brand": "yeh",
+        "model": "98l",
+        "grindSetting": "14.5 -15",
+        "info": "по вкусу"
+      },
+      "water": {
+        "name": "ВОдичка",
+        "notes": "25khco3 + 20mgcl2 + 5mgso4 + 10cacl2 + 2.5mg/l nacl"
+      },
+      "author": {
+        "name": "Кирилл Исаев",
+        "url": "https://t.me/jiyojiyo"
+      },
+      "recommendedFor": {
+        "coffee": {
+          "roaster": [
+            "Sintonia"
+          ],
+          "roast": [
+            "medium-light"
+          ]
+        },
+        "bean": {
+          "country": [
+            "ET"
+          ],
+          "processing": [
+            "washed"
+          ],
+          "variety": [
+            "heirloom"
+          ]
+        }
+      },
+      "notes": "Рекомендуемый кофе — Sidamo Shanta от Sintonia."
+    },
+    {
+      "id": "01a284bf-0a96-75cb-a612-1cc98fe85c94",
+      "name": "Kirill's Mass pulsar r.bloom",
+      "method": "filter",
+      "dose": 16,
+      "finalWeight": 250,
+      "brewTime": 150,
+      "steps": [
+        {
+          "time": 0,
+          "duration": 30,
+          "action": "bloom",
+          "target": {
+            "weight": 48
+          },
+          "comment": "Иммерсионный блум 30 секунд. Потом сливаем."
+        },
+        {
+          "time": 30,
+          "action": "wait",
+          "comment": "Ждём до 50–60-й секунды."
+        },
+        {
+          "time": 60,
+          "duration": 15,
+          "action": "pour",
+          "target": {
+            "weight": 125
+          },
+          "comment": "Вливаем спиралькой, поддерживаем уровень воды на 1 см над кофейной кроватью, пока не дойдём до половины полного объёма. При дозе 16 г это примерно два вливания."
+        },
+        {
+          "time": 85,
+          "duration": 15,
+          "action": "pour",
+          "target": {
+            "weight": 250
+          },
+          "comment": "Время указано примерное. На половине полного объёма ставим кран на 50 и доливаем до полного объёма. Финальное время можно подстроить клапаном по желанию."
+        }
+      ],
+      "brewTemperature": [
+        90,
+        93
+      ],
+      "grinder": {
+        "brand": "yeh",
+        "model": "98l",
+        "grindSetting": "14.5-15",
+        "info": "по вкусу"
+      },
+      "water": {
+        "name": "водичка",
+        "notes": "25khco3 + 20mgcl2 + 5mgso4 + 10cacl2 + 2.5mg/l nacl"
+      },
+      "author": {
+        "name": "Кирилл Исаев",
+        "url": "https://t.me/jiyojiyo"
+      }
+    }
+  ]
+}
+  </script>
 </body>
 </html>
