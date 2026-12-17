@@ -15,68 +15,115 @@
       font-weight: 200 800;
       font-display: swap;
     }
+    :root { --line: #dedee4; --muted: #63636d; --ink: #1c1c1e; --link: #005fcc; --paper: white; --bg: #f2f2f7; }
     * { box-sizing: border-box; }
     body {
-      margin: auto;
-      max-width: 76rem;
-      padding: 0 clamp(1rem, 4vw, 3rem);
-      font: 500 1rem/1.55 Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #1c1c1e;
-      background: white;
+      margin: 0 auto;
+      max-width: 51rem;
+      padding: 0 clamp(.875rem, 4vw, 2rem);
+      font: 500 1rem/1.5 Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-wrap: anywhere;
     }
-    h1, h2, h3, p, dl, dd, ol { margin: 0; }
-    a { color: #005fcc; text-decoration: none; text-underline-offset: .2em; }
+    h1, p, figure, dl, dd, ol { margin: 0; }
+    a { color: var(--link); text-decoration: none; text-underline-offset: .2em; }
     a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 3px solid #007aff; outline-offset: 4px; }
-    header, .brand, .intro, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    header { padding: 1.125rem 0; border-bottom: 1px solid #dedee4; flex-wrap: wrap; }
-    .brand { gap: .65rem; font-size: 1.375rem; font-weight: 750; letter-spacing: -.035em; color: inherit; }
+    :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: .45rem; }
+    header, .brand, .intro, footer, .heading, .group > summary, .step > summary {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    header, .intro, footer { justify-content: space-between; }
+    header, footer { flex-wrap: wrap; }
+    header { padding: 1.125rem 0; border-bottom: 1px solid var(--line); }
+    .brand { gap: .625rem; font-size: 1.375rem; font-weight: 800; letter-spacing: -.04em; color: inherit; }
     .brand img { border-radius: 23%; }
     .open { background: #06c; color: white; padding: .7rem 1.2rem; border-radius: 999px; font-weight: 700; }
     .open:hover { background: #0052a3; text-decoration: none; }
-    .intro { padding: clamp(2rem, 4vw, 3.5rem) 0; }
-    h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
-    .author { display: inline-block; margin-top: .65rem; font-size: 1.125rem; font-weight: 650; }
-    .qr { display: block; }
+    .intro { padding: 2rem .25rem; }
+    h1 { font-size: clamp(1.875rem, 5.3vw, 2.75rem); line-height: 1.14; letter-spacing: -.045em; text-wrap: balance; }
+    .author { display: inline-block; margin-top: .65rem; font-size: 1.0625rem; font-weight: 650; }
+    .qr { background: white; border-radius: .875rem; padding: .25rem; flex: none; }
     .qr img { display: block; }
-    .recipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4.5rem); }
-    article { border-top: 2px solid #1c1c1e; padding-top: 1.25rem; }
-    .for { color: #58585e; font-size: .9375rem; font-weight: 600; }
-    h2 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1.25; letter-spacing: -.035em; margin: .3rem 0 1.25rem; }
-    dl { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding: 1rem 1.25rem; background: #f2f2f7; border-radius: 1rem; }
-    dt { font-size: .8125rem; color: #58585e; }
-    dd { font-weight: 750; font-size: 1.125rem; white-space: nowrap; }
-    ol { list-style: none; padding: .5rem 0 0; }
-    li { padding: 1.125rem 0; display: grid; grid-template-columns: 6.25rem 1fr; gap: .75rem; }
-    li + li { border-top: 1px solid #dedee4; }
-    .time { color: #005fcc; font-size: .9375rem; line-height: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-    h3 { font-size: 1.125rem; letter-spacing: -.02em; line-height: 1.75rem; }
-    li p { margin-top: .3rem; color: #48484a; }
-    .setup { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; background: #f2f2f7; border-radius: 1.25rem; margin-top: 1.5rem; padding: 1.5rem; }
-    .setup p { margin-top: .35rem; overflow-wrap: anywhere; }
-    .setup span { white-space: nowrap; }
-    .setup h3 { font-size: 1rem; }
-    .beans { padding-top: 1rem; border-top: 1px solid #dedee4; }
-    .beans p { color: #48484a; margin-top: .25rem; }
-    footer { padding: 1.75rem 0 2.5rem; font-size: .9375rem; flex-wrap: wrap; }
-    @media (max-width: 56rem) {
-      body { max-width: 42rem; }
-      .recipes, .setup { grid-template-columns: 1fr; }
-      .qr { display: none; }
-      h2 { font-size: clamp(1.375rem, 5.6vw, 1.75rem); }
+    summary { display: block; list-style: none; cursor: pointer; touch-action: manipulation; }
+    summary::-webkit-details-marker { display: none; }
+    summary::marker { content: ""; }
+    .heading::after, .group > summary::after, .step > summary::after {
+      content: ""; flex: none; width: .48rem; height: .48rem; margin: 0 .25rem 0 auto;
+      border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(-45deg);
     }
-    @media (max-width: 30rem) {
+    .recipe[open] > summary .heading::after, .group[open] > summary::after, .step[open] > summary::after {
+      transform: translateY(-.12rem) rotate(45deg);
+    }
+    .recipe + .recipe { margin-top: 1rem; }
+    .recipe[open] + .recipe { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid #c8c8cf; }
+    .recipe > summary, .sheet { background: var(--paper); border-radius: 1.25rem; }
+    .recipe > summary { padding: 1.25rem 1.375rem; }
+    .icon { width: 1.35rem; height: 1.35rem; flex: none; }
+    .heading .icon { color: var(--link); width: 1.625rem; height: 1.625rem; }
+    .name { display: block; font-size: clamp(1.125rem, 3vw, 1.4rem); font-weight: 750; line-height: 1.28; letter-spacing: -.025em; }
+    .coffee { display: block; color: var(--muted); margin-top: .25rem; font-size: .9375rem; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .875rem .5rem;
+      padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--line); text-align: center;
+    }
+    .metrics small { display: block; color: var(--muted); font-size: .8125rem; font-weight: 650; }
+    .metrics b { display: block; font-size: clamp(1.125rem, 3vw, 1.5rem); font-weight: 750; letter-spacing: -.025em; }
+    .metrics, .time, dd { font-variant-numeric: tabular-nums; }
+    .group { margin-top: .75rem; }
+    .group > summary { min-height: 2.875rem; padding: .5rem 1rem; font-weight: 700; color: #50505b; }
+    .sheet { padding: 0 1.125rem; }
+    dl > div { display: flex; gap: .875rem; justify-content: space-between; min-height: 3rem; align-items: center; padding: .65rem 0; }
+    dt { color: var(--muted); flex-shrink: 0; max-width: 100%; }
+    dd { text-align: right; font-weight: 600; max-width: 64%; }
+    dl > div + div, li + li { border-top: 1px solid var(--line); }
+    li { list-style: none; }
+    .step > summary { min-height: 3.25rem; font-weight: 700; padding: .75rem 0; }
+    .time { color: var(--link); font-size: .875rem; flex: 0 0 5.75rem; font-weight: 650; }
+    .step p { color: #45454e; padding: 0 1.5rem 1rem 6.5rem; }
+    .note { padding-block: 1rem; }
+    .charts { padding-block: 1rem; }
+    figure { max-width: 34rem; margin: auto; }
+    figure + figure { margin-top: 1rem; }
+    figcaption { font-weight: 650; font-size: .875rem; }
+    figure svg { display: block; width: 100%; }
+    .profileChartGrid { stroke: var(--line); }
+    .profileChartTarget { fill: none; stroke: #d62c32; stroke-width: 2.5; stroke-dasharray: 6 4; }
+    figure text { font-size: 13px; fill: var(--muted); }
+    footer { padding: 1.25rem .25rem 2rem; font-size: .9375rem; }
+    footer a { padding: .625rem 0; }
+    @media (hover: hover) {
+      .recipe > summary:hover .name, .group > summary:hover, .step > summary:hover { color: var(--link); }
+    }
+    @media (max-width: 36rem) {
+      .qr { display: none; }
       header { gap: .375rem; padding: .875rem 0; }
       .brand { font-size: 1.125rem; gap: .4rem; }
       .brand img { width: 34px; height: 34px; }
       .open { font-size: .84375rem; padding: .76rem .825rem; }
-      .setup { padding: 1.125rem; }
-      dl { padding: .875rem; gap: .25rem; }
-      dt { font-size: .75rem; }
-      dd { font-size: 1rem; }
-      li { grid-template-columns: 5.35rem 1fr; gap: .5rem; }
-      .time { font-size: .8125rem; }
-      li p { font-size: .9375rem; }
+      .intro { padding-block: 1.75rem; }
+      .recipe > summary { padding: 1rem; }
+      .heading { gap: .625rem; }
+      .heading .icon { width: 1.25rem; height: 1.25rem; }
+      .coffee { font-size: .875rem; }
+      .sheet { padding-inline: 1rem; }
+      .metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .metrics > span { grid-column: span 2; }
+      .metrics > span:nth-last-child(-n+2) { grid-column: span 3; }
+      .metrics small { font-size: .75rem; }
+      .step > summary { gap: .5rem; }
+      .step p { padding-left: 0; padding-right: 0; }
+      .time { font-size: .8125rem; flex-basis: 5rem; }
+      .step, dl, .note { font-size: .9375rem; }
+      figure text { font-size: 16px; }
+    }
+    @media (max-width: 22rem) {
+      .heading .icon { display: none; }
+      .metrics small { font-size: .7rem; }
+      dl > div { flex-wrap: wrap; gap: .2rem .75rem; }
+      dd { margin-left: auto; max-width: 100%; }
     }
   </style>
 </head>
@@ -94,80 +141,202 @@
       <a class="qr" href="qr.png"><img src="qr.svg" width="123" height="123" alt="QR-код подборки для сканирования в Beanzen"></a>
     </div>
     <div class="recipes">
-      <article>
-        <p class="for">Для Sidamo Shanta от Sintonia</p>
-        <h2 lang="en">Kirill mass pulsar g.bloom</h2>
-        <dl>
-          <div><dt>Кофе</dt><dd>16 г</dd></div>
-          <div><dt>Вода</dt><dd>250 г</dd></div>
-          <div><dt>Температура</dt><dd>90 °C</dd></div>
-          <div><dt>Время</dt><dd>2:30</dd></div>
-        </dl>
-        <ol>
-          <li>
-            <span class="time">До старта</span>
-            <div><h3>Подготовка</h3><p>Подготовить фильтр, вставить колбу.</p></div>
-          </li>
-          <li>
-            <span class="time">0:00–0:50</span>
-            <div><h3>Блум до 48 г</h3><p>Вливаем спиралькой, чтобы получить чуть турбо. Не сушим после блума.</p></div>
-          </li>
-          <li>
-            <span class="time">0:50–1:15</span>
-            <div><h3>Вливание до 125 г</h3><p>Вливаем спиралькой, поддерживаем уровень воды на 1 см над кофейной кроватью, пока не дойдём до половины полного объёма. При дозе 16 г это примерно два вливания.</p></div>
-          </li>
-          <li>
-            <span class="time">1:25–1:40</span>
-            <div><h3>Вливание до 250 г</h3><p>Время указано примерное. На половине полного объёма ставим кран на 50 и доливаем до полного объёма. Финальное время можно подстроить клапаном по желанию.</p></div>
-          </li>
-        </ol>
-        <div class="beans">
-          <h3>Sidamo Shanta · Sintonia</h3>
-          <p>Эфиопия Сидамо Шантаване</p>
-          <p>Сидамо, Бенса · 2100 м. Станция обработки Шантаване.</p>
-          <p>Местные разновидности арабики. Мытая обработка, средне-светлая обжарка.</p>
-          <p>В аромате жасмин, во вкусе абрикос, зелёное яблоко и цветочный мёд.</p>
-        </div>
-      </article>
-      <article>
-        <p class="for">Универсальный рецепт</p>
-        <h2 lang="en">Kirill's Mass pulsar r.bloom</h2>
-        <dl>
-          <div><dt>Кофе</dt><dd>16 г</dd></div>
-          <div><dt>Вода</dt><dd>250 г</dd></div>
-          <div><dt>Температура</dt><dd>90–93 °C</dd></div>
-          <div><dt>Время</dt><dd>2:30</dd></div>
-        </dl>
-        <ol>
-          <li>
-            <span class="time">0:00–0:30</span>
-            <div><h3>Блум до 48 г</h3><p>Иммерсионный блум 30 секунд. Потом сливаем.</p></div>
-          </li>
-          <li>
-            <span class="time">0:30</span>
-            <div><h3>Пауза</h3><p>Ждём до 50–60-й секунды.</p></div>
-          </li>
-          <li>
-            <span class="time">1:00–1:15</span>
-            <div><h3>Вливание до 125 г</h3><p>Вливаем спиралькой, поддерживаем уровень воды на 1 см над кофейной кроватью, пока не дойдём до половины полного объёма. При дозе 16 г это примерно два вливания.</p></div>
-          </li>
-          <li>
-            <span class="time">1:25–1:40</span>
-            <div><h3>Вливание до 250 г</h3><p>Время указано примерное. На половине полного объёма ставим кран на 50 и доливаем до полного объёма. Финальное время можно подстроить клапаном по желанию.</p></div>
-          </li>
-        </ol>
-
-      </article>
-    </div>
-    <div class="setup">
-      <div>
-        <h3>Кофемолка для обоих рецептов</h3>
-        <p>Yehjen YEH-98L с жерновами <span>SSP LU</span>. Помол <span>14,5–15</span> по шкале <span>0–19,9</span>. Регулируйте по вкусу.</p>
-      </div>
-      <div>
-        <h3>Вода для обоих рецептов</h3>
-        <p><span>KHCO₃ 25 мг/л</span>, <span>MgCl₂ 20 мг/л</span>, <span>MgSO₄ 5 мг/л</span>, <span>CaCl₂ 10 мг/л</span>, <span>NaCl 2,5 мг/л</span></p>
-      </div>
+      <details class="recipe">
+        <summary>
+          <span class="heading">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-2.7-2.9-6.3-3.2-10-1.8v14c3.7-1.4 7.3-1.1 10 1.8 2.7-2.9 6.3-3.2 10-1.8v-14c-3.7-1.4-7.3-1.1-10 1.8Zm0 0v14"/></svg>
+            <span>
+              <span class="name" lang="en">Kirill mass pulsar g.bloom</span>
+              <span class="coffee">Для Sidamo Shanta от Sintonia</span>
+            </span>
+          </span>
+          <span class="metrics">
+            <span><small>Доза, г</small> <b>16</b></span>
+            <span><small>Вес, г</small> <b>250</b></span>
+            <span><small>Пропорция</small> <b>1:15,6</b></span>
+            <span><small>Время</small> <b>2:30</b></span>
+            <span><small>Темп., °C</small> <b>90</b></span>
+          </span>
+        </summary>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 2 5-7"/></svg>Графики</summary>
+          <div class="sheet charts">
+            <figure><figcaption>Целевой вес</figcaption><svg viewBox="0 0 440 190" role="img" aria-label="Целевой вес"><line x1="3" x2="363" y1="166" y2="166" class="profileChartGrid"></line><line x1="3" x2="363" y1="127.5" y2="127.5" class="profileChartGrid"></line><text x="371" y="131.5">100 г</text><line x1="3" x2="363" y1="89" y2="89" class="profileChartGrid"></line><text x="371" y="93">200 г</text><line x1="3" x2="363" y1="50.5" y2="50.5" class="profileChartGrid"></line><text x="371" y="54.5">300 г</text><line x1="3" x2="363" y1="12" y2="12" class="profileChartGrid"></line><text x="371" y="16">400 г</text><line x1="3" x2="3" y1="12" y2="166" class="profileChartGrid"></line><line x1="123" x2="123" y1="12" y2="166" class="profileChartGrid"></line><line x1="207" x2="207" y1="12" y2="166" class="profileChartGrid"></line><line x1="363" x2="363" y1="12" y2="166" class="profileChartGrid"></line><polyline points="3,166 3,166 123,147.52 123,147.52 183,117.875 207,117.875 243,69.75 363,69.75" class="profileChartTarget"></polyline><text x="3" y="184" text-anchor="start">0:00</text><text x="123" y="184" text-anchor="middle">0:50</text><text x="243" y="184" text-anchor="middle">1:40</text><text x="363" y="184" text-anchor="end">2:30</text></svg></figure>
+            <figure><figcaption>Целевой поток</figcaption><svg viewBox="0 0 440 104" role="img" aria-label="Целевой поток"><line x1="3" x2="363" y1="80" y2="80" class="profileChartGrid"></line><line x1="3" x2="363" y1="57.33" y2="57.33" class="profileChartGrid"></line><text x="371" y="61.33">5 г/с</text><line x1="3" x2="363" y1="34.67" y2="34.67" class="profileChartGrid"></line><text x="371" y="38.67">10 г/с</text><line x1="3" x2="363" y1="12" y2="12" class="profileChartGrid"></line><text x="371" y="16">15 г/с</text><line x1="3" x2="3" y1="12" y2="80" class="profileChartGrid"></line><line x1="123" x2="123" y1="12" y2="80" class="profileChartGrid"></line><line x1="207" x2="207" y1="12" y2="80" class="profileChartGrid"></line><line x1="363" x2="363" y1="12" y2="80" class="profileChartGrid"></line><polyline points="3,80 3,80 3,75.648 123,75.648 123,80 123,80 123,66.03733333333334 183,66.03733333333334 183,80 207,80 207,42.22222222222222 243,42.22222222222222 243,80 363,80" class="profileChartTarget"></polyline><text x="3" y="98" text-anchor="start">0:00</text><text x="123" y="98" text-anchor="middle">0:50</text><text x="243" y="98" text-anchor="middle">1:40</text><text x="363" y="98" text-anchor="end">2:30</text></svg></figure>
+          </div>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M9 2h6m-3 0v4m6 2 2-2"/></svg>Шаги</summary>
+          <ol class="sheet" role="list">
+            <li>
+              <details class="step" open>
+                <summary><span class="time">До старта</span>Подготовка</summary>
+                <p>Подготовить фильтр, вставить колбу.</p>
+              </details>
+            </li>
+            <li>
+              <details class="step" open>
+                <summary><span class="time">0:00–0:50</span>Блум до 48 г</summary>
+                <p>Вливаем спиралькой, чтобы получить чуть турбо. Не сушим после блума.</p>
+              </details>
+            </li>
+            <li>
+              <details class="step" open>
+                <summary><span class="time">0:50–1:15</span>Вливание до 125 г</summary>
+                <p>Вливаем спиралькой, поддерживаем уровень воды на 1 см над кофейной кроватью, пока не дойдём до половины полного объёма. При дозе 16 г это примерно два вливания.</p>
+              </details>
+            </li>
+            <li>
+              <details class="step" open>
+                <summary><span class="time">1:25–1:40</span>Вливание до 250 г</summary>
+                <p>Время указано примерное. На половине полного объёма ставим кран на 50 и доливаем до полного объёма. Финальное время можно подстроить клапаном по желанию.</p>
+              </details>
+            </li>
+          </ol>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 4 11h6l4-11Zm4 11v3m6-3v3M5 17h14l-2 5H7Z"/></svg>Брювер</summary>
+          <dl class="sheet">
+            <div><dt>Бренд</dt><dd>NextLevel</dd></div>
+            <div><dt>Модель</dt><dd>Pulsar</dd></div>
+            <div><dt>Метод</dt><dd>Фильтр</dd></div>
+          </dl>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10l-2 7H9Zm2 7-2 6h10l-2-6M12 3v5m-5-5h12m0 0v3"/></svg>Кофемолка</summary>
+          <dl class="sheet">
+            <div><dt>Бренд</dt><dd>Yehjen</dd></div>
+            <div><dt>Модель</dt><dd>YEH-98L</dd></div>
+            <div><dt>Настройка помола</dt><dd>14,5–15</dd></div>
+            <div><dt>Жернова</dt><dd>SSP LU</dd></div>
+            <div><dt>Информация</dt><dd>Шкала 0–19,9. Помол регулируйте по вкусу.</dd></div>
+          </dl>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/></svg>Вода</summary>
+          <dl class="sheet">
+            <div><dt>Имя</dt><dd>Водичка</dd></div>
+            <div><dt>KHCO₃</dt><dd>25 мг/л</dd></div>
+            <div><dt>MgCl₂</dt><dd>20 мг/л</dd></div>
+            <div><dt>MgSO₄</dt><dd>5 мг/л</dd></div>
+            <div><dt>CaCl₂</dt><dd>10 мг/л</dd></div>
+            <div><dt>NaCl</dt><dd>2,5 мг/л</dd></div>
+          </dl>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M12 8h5M12 12h5"/></svg>Заметки</summary>
+          <p class="sheet note">Sidamo Shanta от Sintonia — «Эфиопия Сидамо Шантаване». Регион Сидамо, Бенса, высота 2100 м. Станция обработки Шантаване. В аромате жасмин, во вкусе абрикос, зелёное яблоко и цветочный мёд.</p>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 2.5C8.7 2 3 7.3 3 13.8c0 2.1.7 4 2.1 5.3.4-3.5 3.5-6 6.3-8.3 2.9-2.4 5-4.3 5.4-7.6-.9-.5-2-.7-3.4-.7Zm5.1 1.9c-.4 3.5-3.5 6-6.3 8.3-2.9 2.4-5 4.3-5.4 7.6.9.6 2.1.9 3.5.9 4.8 0 10.6-5 10.6-11.4 0-2.2-.8-4.1-2.4-5.4Z" fill="currentColor" stroke="none"/></svg>Рекомендуемый кофе</summary>
+          <dl class="sheet">
+            <div><dt>Обжарщик</dt><dd>Sintonia</dd></div>
+            <div><dt>Обжарка</dt><dd>Средне-светлая</dd></div>
+            <div><dt>Страна</dt><dd>Эфиопия</dd></div>
+            <div><dt>Обработка</dt><dd>Мытая</dd></div>
+            <div><dt>Разновидность</dt><dd>Местные разновидности арабики</dd></div>
+            <div><dt>Регион</dt><dd>Сидамо, Бенса</dd></div>
+            <div><dt>Высота</dt><dd>2100 м</dd></div>
+          </dl>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>Автор</summary>
+          <dl class="sheet">
+            <div><dt>Имя</dt><dd>Кирилл Исаев</dd></div>
+            <div><dt>Telegram</dt><dd><a href="https://t.me/jiyojiyo" rel="author noreferrer">@jiyojiyo</a></dd></div>
+          </dl>
+        </details>
+      </details>
+      <details class="recipe">
+        <summary>
+          <span class="heading">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-2.7-2.9-6.3-3.2-10-1.8v14c3.7-1.4 7.3-1.1 10 1.8 2.7-2.9 6.3-3.2 10-1.8v-14c-3.7-1.4-7.3-1.1-10 1.8Zm0 0v14"/></svg>
+            <span>
+              <span class="name" lang="en">Kirill's Mass pulsar r.bloom</span>
+              <span class="coffee">Универсальный рецепт</span>
+            </span>
+          </span>
+          <span class="metrics">
+            <span><small>Доза, г</small> <b>16</b></span>
+            <span><small>Вес, г</small> <b>250</b></span>
+            <span><small>Пропорция</small> <b>1:15,6</b></span>
+            <span><small>Время</small> <b>2:30</b></span>
+            <span><small>Темп., °C</small> <b>90–93</b></span>
+          </span>
+        </summary>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 2 5-7"/></svg>Графики</summary>
+          <div class="sheet charts">
+            <figure><figcaption>Целевой вес</figcaption><svg viewBox="0 0 440 190" role="img" aria-label="Целевой вес"><line x1="3" x2="363" y1="166" y2="166" class="profileChartGrid"></line><line x1="3" x2="363" y1="127.5" y2="127.5" class="profileChartGrid"></line><text x="371" y="131.5">100 г</text><line x1="3" x2="363" y1="89" y2="89" class="profileChartGrid"></line><text x="371" y="93">200 г</text><line x1="3" x2="363" y1="50.5" y2="50.5" class="profileChartGrid"></line><text x="371" y="54.5">300 г</text><line x1="3" x2="363" y1="12" y2="12" class="profileChartGrid"></line><text x="371" y="16">400 г</text><line x1="3" x2="3" y1="12" y2="166" class="profileChartGrid"></line><line x1="75" x2="75" y1="12" y2="166" class="profileChartGrid"></line><line x1="147" x2="147" y1="12" y2="166" class="profileChartGrid"></line><line x1="207" x2="207" y1="12" y2="166" class="profileChartGrid"></line><line x1="363" x2="363" y1="12" y2="166" class="profileChartGrid"></line><polyline points="3,166 3,166 75,147.52 147,147.52 183,117.875 207,117.875 243,69.75 363,69.75" class="profileChartTarget"></polyline><text x="3" y="184" text-anchor="start">0:00</text><text x="123" y="184" text-anchor="middle">0:50</text><text x="243" y="184" text-anchor="middle">1:40</text><text x="363" y="184" text-anchor="end">2:30</text></svg></figure>
+            <figure><figcaption>Целевой поток</figcaption><svg viewBox="0 0 440 104" role="img" aria-label="Целевой поток"><line x1="3" x2="363" y1="80" y2="80" class="profileChartGrid"></line><line x1="3" x2="363" y1="57.33" y2="57.33" class="profileChartGrid"></line><text x="371" y="61.33">5 г/с</text><line x1="3" x2="363" y1="34.67" y2="34.67" class="profileChartGrid"></line><text x="371" y="38.67">10 г/с</text><line x1="3" x2="363" y1="12" y2="12" class="profileChartGrid"></line><text x="371" y="16">15 г/с</text><line x1="3" x2="3" y1="12" y2="80" class="profileChartGrid"></line><line x1="75" x2="75" y1="12" y2="80" class="profileChartGrid"></line><line x1="147" x2="147" y1="12" y2="80" class="profileChartGrid"></line><line x1="207" x2="207" y1="12" y2="80" class="profileChartGrid"></line><line x1="363" x2="363" y1="12" y2="80" class="profileChartGrid"></line><polyline points="3,80 3,80 3,72.74666666666667 75,72.74666666666667 75,80 147,80 147,56.72888888888889 183,56.72888888888889 183,80 207,80 207,42.22222222222222 243,42.22222222222222 243,80 363,80" class="profileChartTarget"></polyline><text x="3" y="98" text-anchor="start">0:00</text><text x="123" y="98" text-anchor="middle">0:50</text><text x="243" y="98" text-anchor="middle">1:40</text><text x="363" y="98" text-anchor="end">2:30</text></svg></figure>
+          </div>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M9 2h6m-3 0v4m6 2 2-2"/></svg>Шаги</summary>
+          <ol class="sheet" role="list">
+            <li>
+              <details class="step" open>
+                <summary><span class="time">0:00–0:30</span>Блум до 48 г</summary>
+                <p>Иммерсионный блум 30 секунд. Потом сливаем.</p>
+              </details>
+            </li>
+            <li>
+              <details class="step" open>
+                <summary><span class="time">0:30</span>Пауза</summary>
+                <p>Ждём до 50–60-й секунды.</p>
+              </details>
+            </li>
+            <li>
+              <details class="step" open>
+                <summary><span class="time">1:00–1:15</span>Вливание до 125 г</summary>
+                <p>Вливаем спиралькой, поддерживаем уровень воды на 1 см над кофейной кроватью, пока не дойдём до половины полного объёма. При дозе 16 г это примерно два вливания.</p>
+              </details>
+            </li>
+            <li>
+              <details class="step" open>
+                <summary><span class="time">1:25–1:40</span>Вливание до 250 г</summary>
+                <p>Время указано примерное. На половине полного объёма ставим кран на 50 и доливаем до полного объёма. Финальное время можно подстроить клапаном по желанию.</p>
+              </details>
+            </li>
+          </ol>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 4 11h6l4-11Zm4 11v3m6-3v3M5 17h14l-2 5H7Z"/></svg>Брювер</summary>
+          <dl class="sheet">
+            <div><dt>Бренд</dt><dd>NextLevel</dd></div>
+            <div><dt>Модель</dt><dd>Pulsar</dd></div>
+            <div><dt>Метод</dt><dd>Фильтр</dd></div>
+          </dl>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10l-2 7H9Zm2 7-2 6h10l-2-6M12 3v5m-5-5h12m0 0v3"/></svg>Кофемолка</summary>
+          <dl class="sheet">
+            <div><dt>Бренд</dt><dd>Yehjen</dd></div>
+            <div><dt>Модель</dt><dd>YEH-98L</dd></div>
+            <div><dt>Настройка помола</dt><dd>14,5–15</dd></div>
+            <div><dt>Жернова</dt><dd>SSP LU</dd></div>
+            <div><dt>Информация</dt><dd>Шкала 0–19,9. Помол регулируйте по вкусу.</dd></div>
+          </dl>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/></svg>Вода</summary>
+          <dl class="sheet">
+            <div><dt>Имя</dt><dd>водичка</dd></div>
+            <div><dt>KHCO₃</dt><dd>25 мг/л</dd></div>
+            <div><dt>MgCl₂</dt><dd>20 мг/л</dd></div>
+            <div><dt>MgSO₄</dt><dd>5 мг/л</dd></div>
+            <div><dt>CaCl₂</dt><dd>10 мг/л</dd></div>
+            <div><dt>NaCl</dt><dd>2,5 мг/л</dd></div>
+          </dl>
+        </details>
+        <details class="group" open>
+          <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>Автор</summary>
+          <dl class="sheet">
+            <div><dt>Имя</dt><dd>Кирилл Исаев</dd></div>
+            <div><dt>Telegram</dt><dd><a href="https://t.me/jiyojiyo" rel="author noreferrer">@jiyojiyo</a></dd></div>
+          </dl>
+        </details>
+      </details>
     </div>
   </main>
   <footer>
