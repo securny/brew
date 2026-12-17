@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Два рецепта для Pulsar от Кирилла Исаева · Beanzen</title>
-  <meta name="description" content="Как заварить 16 г кофе на 250 г воды в Pulsar. Рецепт для Sidamo Shanta от Sintonia и универсальный рецепт с иммерсионным блумом.">
+  <title>Два рецепта для NextLevel Pulsar от Кирилла Исаева · Beanzen</title>
+  <meta name="description" content="Как заварить 16 г кофе на 250 г воды в NextLevel Pulsar. Рецепт для Sidamo Shanta от Sintonia и универсальный рецепт с иммерсионным блумом.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://brew.beanzen.ru/r/d0t3smf2/">
   <link rel="icon" href="/assets/appicon.png">
@@ -54,6 +54,7 @@
     li p { margin-top: .3rem; color: #48484a; }
     .setup { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; background: #f2f2f7; border-radius: 1.25rem; margin-top: 1.5rem; padding: 1.5rem; }
     .setup p { margin-top: .35rem; overflow-wrap: anywhere; }
+    .setup span { white-space: nowrap; }
     .setup h3 { font-size: 1rem; }
     .beans { padding-top: 1rem; border-top: 1px solid #dedee4; }
     .beans p { color: #48484a; margin-top: .25rem; }
@@ -87,7 +88,7 @@
   <main>
     <div class="intro">
       <div>
-        <h1>Два рецепта для Pulsar</h1>
+        <h1>Два рецепта для NextLevel Pulsar</h1>
         <a class="author" href="https://t.me/jiyojiyo" rel="author noreferrer">Кирилл Исаев <span aria-hidden="true">↗</span></a>
       </div>
       <a class="qr" href="qr.png"><img src="qr.svg" width="123" height="123" alt="QR-код подборки для сканирования в Beanzen"></a>
@@ -122,7 +123,7 @@
         </ol>
         <div class="beans">
           <h3>Sidamo Shanta · Sintonia</h3>
-          <p>Эфиопия, эйрлум. Мытая обработка, средне-светлая обжарка.</p>
+          <p>Эфиопия, местные разновидности. Мытая обработка, средне-светлая обжарка.</p>
         </div>
       </article>
       <article>
@@ -158,11 +159,11 @@
     <div class="setup">
       <div>
         <h3>Кофемолка для обоих рецептов</h3>
-        <p>yeh 98l · помол 14,5–15 по вкусу</p>
+        <p>Yehjen YEH-98L с жерновами <span>SSP LU</span>. Помол <span>14,5–15</span> по шкале <span>0–19,9</span>. Регулируйте по вкусу.</p>
       </div>
       <div>
         <h3>Вода для обоих рецептов</h3>
-        <p>25khco3 + 20mgcl2 + 5mgso4 + 10cacl2 + 2.5mg/l nacl</p>
+        <p><span>KHCO₃ 25 мг/л</span>, <span>MgCl₂ 20 мг/л</span>, <span>MgSO₄ 5 мг/л</span>, <span>CaCl₂ 10 мг/л</span>, <span>NaCl 2,5 мг/л</span></p>
       </div>
     </div>
   </main>
@@ -172,7 +173,7 @@
   </footer>
   <script id="beanzen-brew-profile" type="application/json">
 {
-  "schemaVersion": "0.7",
+  "schemaVersion": "0.6",
   "recipes": [
     {
       "id": "01a283f2-cdd1-7661-97a9-2c18358c3438",
@@ -215,14 +216,48 @@
       ],
       "brewTemperature": 90,
       "grinder": {
-        "brand": "yeh",
-        "model": "98l",
-        "grindSetting": "14.5 -15",
-        "info": "по вкусу"
+        "brand": "Yehjen",
+        "model": "YEH-98L",
+        "parts": [
+          {
+            "type": "burrs",
+            "brand": "SSP",
+            "model": "LU"
+          }
+        ],
+        "grindSetting": "14.5–15",
+        "info": "Шкала 0–19,9. Помол регулируйте по вкусу."
       },
       "water": {
-        "name": "ВОдичка",
-        "notes": "25khco3 + 20mgcl2 + 5mgso4 + 10cacl2 + 2.5mg/l nacl"
+        "name": "Водичка",
+        "notes": "KHCO₃ 25 мг/л, MgCl₂ 20 мг/л, MgSO₄ 5 мг/л, CaCl₂ 10 мг/л, NaCl 2,5 мг/л",
+        "composition": [
+          {
+            "compound": "KHCO3",
+            "amount": 25,
+            "unit": "mgPerL"
+          },
+          {
+            "compound": "MgCl2",
+            "amount": 20,
+            "unit": "mgPerL"
+          },
+          {
+            "compound": "MgSO4",
+            "amount": 5,
+            "unit": "mgPerL"
+          },
+          {
+            "compound": "CaCl2",
+            "amount": 10,
+            "unit": "mgPerL"
+          },
+          {
+            "compound": "NaCl",
+            "amount": 2.5,
+            "unit": "mgPerL"
+          }
+        ]
       },
       "author": {
         "name": "Кирилл Исаев",
@@ -249,7 +284,12 @@
           ]
         }
       },
-      "notes": "Рекомендуемый кофе — Sidamo Shanta от Sintonia."
+      "notes": "Рекомендуемый кофе — Sidamo Shanta от Sintonia.",
+      "brewer": {
+        "type": "immersion-dripper",
+        "brand": "NextLevel",
+        "model": "Pulsar"
+      }
     },
     {
       "id": "01a284bf-0a96-75cb-a612-1cc98fe85c94",
@@ -297,18 +337,57 @@
         93
       ],
       "grinder": {
-        "brand": "yeh",
-        "model": "98l",
-        "grindSetting": "14.5-15",
-        "info": "по вкусу"
+        "brand": "Yehjen",
+        "model": "YEH-98L",
+        "parts": [
+          {
+            "type": "burrs",
+            "brand": "SSP",
+            "model": "LU"
+          }
+        ],
+        "grindSetting": "14.5–15",
+        "info": "Шкала 0–19,9. Помол регулируйте по вкусу."
       },
       "water": {
         "name": "водичка",
-        "notes": "25khco3 + 20mgcl2 + 5mgso4 + 10cacl2 + 2.5mg/l nacl"
+        "notes": "KHCO₃ 25 мг/л, MgCl₂ 20 мг/л, MgSO₄ 5 мг/л, CaCl₂ 10 мг/л, NaCl 2,5 мг/л",
+        "composition": [
+          {
+            "compound": "KHCO3",
+            "amount": 25,
+            "unit": "mgPerL"
+          },
+          {
+            "compound": "MgCl2",
+            "amount": 20,
+            "unit": "mgPerL"
+          },
+          {
+            "compound": "MgSO4",
+            "amount": 5,
+            "unit": "mgPerL"
+          },
+          {
+            "compound": "CaCl2",
+            "amount": 10,
+            "unit": "mgPerL"
+          },
+          {
+            "compound": "NaCl",
+            "amount": 2.5,
+            "unit": "mgPerL"
+          }
+        ]
       },
       "author": {
         "name": "Кирилл Исаев",
         "url": "https://t.me/jiyojiyo"
+      },
+      "brewer": {
+        "type": "immersion-dripper",
+        "brand": "NextLevel",
+        "model": "Pulsar"
       }
     }
   ]
