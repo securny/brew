@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дрип от kofezavr · Beanzen</title>
+  <meta name="description" content="Рецепт дрипа от kofezavr. На 11,5 г кофе понадобится 195 г воды при 95 °C. Три вливания. Общее время 2:45–2:55.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://brew.beanzen.ru/r/hbh8ne42/">
+  <link rel="icon" href="/assets/appicon.png">
+  <style>
+    @font-face {
+      font-family: Manrope;
+      src: url("/assets/fonts/manrope-variable.ttf") format("truetype");
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    :root { --line: #dedee4; --muted: #63636d; --ink: #1c1c1e; --link: #005fcc; --paper: white; --bg: #f2f2f7; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 51rem;
+      padding: 0 clamp(.875rem, 4vw, 2rem);
+      font: 500 1rem/1.5 Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-wrap: anywhere;
+    }
+    h1, p, figure, dl, dd, ol { margin: 0; }
+    a { color: var(--link); text-decoration: none; text-underline-offset: .2em; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: .45rem; }
+    header, .brand, .intro, footer, .group > summary {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    header, .intro, footer { justify-content: space-between; }
+    header, footer { flex-wrap: wrap; }
+    header { padding: 1.125rem 0; border-bottom: 1px solid var(--line); }
+    .brand { gap: .625rem; font-size: 1.375rem; font-weight: 800; letter-spacing: -.04em; color: inherit; }
+    .brand img { border-radius: 23%; }
+    .open { background: #06c; color: white; padding: .7rem 1.2rem; border-radius: 999px; font-weight: 700; }
+    .open:hover { background: #0052a3; text-decoration: none; }
+    .intro { padding: 2rem .25rem; }
+    h1 { font-size: clamp(1.875rem, 5.3vw, 2.75rem); line-height: 1.14; letter-spacing: -.045em; text-wrap: balance; }
+    .author { display: inline-block; margin-top: .65rem; font-size: 1.0625rem; font-weight: 650; }
+    .qr { background: white; border-radius: .875rem; padding: .25rem; flex: none; }
+    .qr img { display: block; }
+    summary { display: block; list-style: none; cursor: pointer; touch-action: manipulation; }
+    summary::-webkit-details-marker { display: none; }
+    summary::marker { content: ""; }
+    .group > summary::after {
+      content: ""; flex: none; width: .48rem; height: .48rem; margin: 0 .25rem 0 auto;
+      border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(-45deg);
+    }
+    .group[open] > summary::after { transform: translateY(-.12rem) rotate(45deg); }
+    .sheet { background: var(--paper); border-radius: 1.25rem; padding: 0 1.125rem; }
+    .icon { width: 1.35rem; height: 1.35rem; flex: none; }
+    .metrics {
+      display: grid; grid-template-columns: 1fr 1fr 1fr 1.5fr 1fr; gap: 1rem .5rem;
+      padding: 1.25rem 1rem; text-align: center;
+    }
+    .metrics dt { color: var(--muted); font-size: .8125rem; font-weight: 650; }
+    .metrics dd { font-size: clamp(1.125rem, 3vw, 1.5rem); font-weight: 750; letter-spacing: -.025em; }
+    .metrics, .time, li { font-variant-numeric: tabular-nums; }
+    .group { margin-top: .75rem; }
+    .group > summary { min-height: 2.875rem; padding: .5rem 1rem; font-weight: 700; color: #50505b; }
+    .group > summary:hover { color: var(--link); }
+    li { display: flex; align-items: center; min-height: 3.25rem; gap: 1rem; padding: .75rem 0; font-weight: 650; }
+    li + li { border-top: 1px solid var(--line); }
+    .time { color: var(--link); font-size: .9375rem; flex: 0 0 6rem; }
+    .charts { padding-block: 1rem; }
+    figure { max-width: 34rem; margin: auto; }
+    figure + figure { margin-top: 1rem; }
+    figcaption { font-weight: 650; font-size: .875rem; }
+    figure svg { display: block; width: 100%; }
+    .profileChartGrid { stroke: var(--line); }
+    .profileChartTarget { fill: none; stroke: #d62c32; stroke-width: 2.5; stroke-dasharray: 6 4; }
+    figure text { font-size: 13px; fill: var(--muted); }
+    footer { padding: 1.25rem .25rem 2rem; font-size: .9375rem; }
+    footer a { padding: .625rem 0; }
+    @media (max-width: 36rem) {
+      .qr { display: none; }
+      header { gap: .375rem; padding: .875rem 0; }
+      .brand { font-size: 1.125rem; gap: .4rem; }
+      .brand img { width: 34px; height: 34px; }
+      .open { font-size: .84375rem; padding: .76rem .825rem; }
+      .intro { padding-block: 1.75rem; }
+      .sheet { padding-inline: .875rem; }
+      .metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .metrics > div { grid-column: span 2; }
+      .metrics > div:nth-last-child(-n+2) { grid-column: span 3; }
+      .metrics dt { font-size: .75rem; }
+      li { font-size: .9375rem; gap: .5rem; }
+      .time { font-size: .875rem; flex-basis: 5.25rem; }
+      figure text { font-size: 16px; }
+    }
+    @media (max-width: 22rem) {
+      .metrics dt { font-size: .7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://beanzen.ru/ru/"><img src="/assets/appicon.png" width="44" height="44" alt="">Beanzen</a>
+    <a class="open" href="https://beanzen.ru/ru/">Скачать Beanzen</a>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Дрип</h1>
+        <p class="author">Автор · kofezavr</p>
+      </div>
+      <a class="qr" href="qr.png"><img src="qr.svg" width="129" height="129" alt="QR-код рецепта «Дрип» для сканирования в Beanzen"></a>
+    </div>
+    <dl class="sheet metrics">
+      <div><dt>Кофе, г</dt><dd>11,5</dd></div>
+      <div><dt>Вода, г</dt><dd>195</dd></div>
+      <div><dt>Пропорция</dt><dd>1:17</dd></div>
+      <div><dt>Время</dt><dd>2:45–2:55</dd></div>
+      <div><dt>Темп., °C</dt><dd>95</dd></div>
+    </dl>
+    <details class="group" open>
+      <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M9 2h6m-3 0v4m6 2 2-2"/></svg>Шаги</summary>
+      <ol class="sheet" role="list">
+        <li><span class="time">0:00–0:10</span><span>Влейте 95 г воды</span></li>
+        <li><span class="time">0:50–0:55</span><span>Долейте 50 г до 145 г</span></li>
+        <li><span class="time">1:40–1:45</span><span>Долейте 50 г до 195 г</span></li>
+        <li><span class="time">2:45–2:55</span><span>Завершите заваривание</span></li>
+      </ol>
+    </details>
+    <details class="group" open>
+      <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 2 5-7"/></svg>Графики</summary>
+      <div class="sheet charts">
+        <figure><figcaption>Целевой вес</figcaption><svg viewBox="0 0 440 190" role="img" aria-label="Целевой вес"><line x1="3" x2="363" y1="166" y2="166" class="profileChartGrid"></line><line x1="3" x2="363" y1="127.5" y2="127.5" class="profileChartGrid"></line><text x="371" y="131.5">50 г</text><line x1="3" x2="363" y1="89" y2="89" class="profileChartGrid"></line><text x="371" y="93">100 г</text><line x1="3" x2="363" y1="50.5" y2="50.5" class="profileChartGrid"></line><text x="371" y="54.5">150 г</text><line x1="3" x2="363" y1="12" y2="12" class="profileChartGrid"></line><text x="371" y="16">200 г</text><line x1="3" x2="3" y1="12" y2="166" class="profileChartGrid"></line><line x1="105.85714285714285" x2="105.85714285714285" y1="12" y2="166" class="profileChartGrid"></line><line x1="208.7142857142857" x2="208.7142857142857" y1="12" y2="166" class="profileChartGrid"></line><line x1="363" x2="363" y1="12" y2="166" class="profileChartGrid"></line><polyline points="3,166 3,166 23.57142857142857,92.85000000000001 105.85714285714285,92.85000000000001 116.14285714285714,54.35000000000001 208.7142857142857,54.35000000000001 219,15.849999999999994 363,15.849999999999994" class="profileChartTarget"></polyline><text x="3" y="184" text-anchor="start">0:00</text><text x="105.85714285714285" y="184" text-anchor="middle">0:50</text><text x="208.7142857142857" y="184" text-anchor="middle">1:40</text><text x="363" y="184" text-anchor="end">2:55</text></svg></figure>
+        <figure><figcaption>Целевой поток</figcaption><svg viewBox="0 0 440 104" role="img" aria-label="Целевой поток"><line x1="3" x2="363" y1="80" y2="80" class="profileChartGrid"></line><line x1="3" x2="363" y1="57.333333333333336" y2="57.333333333333336" class="profileChartGrid"></line><text x="371" y="61.333333333333336">5 г/с</text><line x1="3" x2="363" y1="34.66666666666667" y2="34.66666666666667" class="profileChartGrid"></line><text x="371" y="38.66666666666667">10 г/с</text><line x1="3" x2="363" y1="12" y2="12" class="profileChartGrid"></line><text x="371" y="16">15 г/с</text><line x1="3" x2="3" y1="12" y2="80" class="profileChartGrid"></line><line x1="105.85714285714285" x2="105.85714285714285" y1="12" y2="80" class="profileChartGrid"></line><line x1="208.7142857142857" x2="208.7142857142857" y1="12" y2="80" class="profileChartGrid"></line><line x1="363" x2="363" y1="12" y2="80" class="profileChartGrid"></line><polyline points="3,80 3,80 3,36.93333333333334 23.57142857142857,36.93333333333334 23.57142857142857,80 105.85714285714285,80 105.85714285714285,34.66666666666667 116.14285714285714,34.66666666666667 116.14285714285714,80 208.7142857142857,80 208.7142857142857,34.66666666666667 219,34.66666666666667 219,80 363,80" class="profileChartTarget"></polyline><text x="3" y="98" text-anchor="start">0:00</text><text x="105.85714285714285" y="98" text-anchor="middle">0:50</text><text x="208.7142857142857" y="98" text-anchor="middle">1:40</text><text x="363" y="98" text-anchor="end">2:55</text></svg></figure>
+      </div>
+    </details>
+  </main>
+  <footer>
+    <a href="https://beanzen.ru/ru/">О приложении</a>
+    <a href="qr.png" download="Beanzen-Drip.png">Скачать QR-код</a>
+  </footer>
+  <script id="beanzen-brew-profile" type="application/json">
+{
+  "schemaVersion": "0.6",
+  "recipes": [
+    {
+      "id": "01a29d26-0a71-7e98-aeb6-4907fc1eab06",
+      "name": "Дрип",
+      "method": "drip",
+      "author": {
+        "name": "kofezavr"
+      },
+      "dose": 11.5,
+      "finalWeight": 195,
+      "brewTemperature": 95,
+      "brewTime": [
+        165,
+        175
+      ],
+      "steps": [
+        {
+          "time": 0,
+          "duration": 10,
+          "action": "pour",
+          "target": {
+            "weight": 95
+          }
+        },
+        {
+          "time": 50,
+          "duration": 5,
+          "action": "pour",
+          "target": {
+            "weight": 145
+          }
+        },
+        {
+          "time": 100,
+          "duration": 5,
+          "action": "pour",
+          "target": {
+            "weight": 195
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</body>
+</html>
