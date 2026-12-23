@@ -69,8 +69,6 @@
     .metrics small { display: block; color: var(--muted); font-size: .8125rem; font-weight: 650; }
     .metrics b { display: block; font-size: clamp(1.125rem, 3vw, 1.5rem); font-weight: 750; letter-spacing: -.025em; }
     .metrics, .time, li { font-variant-numeric: tabular-nums; }
-    ol { padding: 0; }
-    .note { padding-block: 1rem; border-bottom: 1px solid var(--line); }
     .group { margin-top: .75rem; }
     .group > summary { min-height: 2.875rem; padding: .5rem 1rem; font-weight: 700; color: #50505b; }
     .recipe > summary:hover .name, .group > summary:hover { color: var(--link); }
@@ -141,15 +139,12 @@
       </summary>
       <details class="group" open>
         <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M9 2h6m-3 0v4m6 2 2-2"/></svg>Шаги</summary>
-        <div class="sheet">
-          <p class="note">Лейте в центр. Между вливаниями дайте воде стечь. Не перемешивайте кофе.</p>
-          <ol role="list">
+        <ol class="sheet" role="list">
           <li><span class="time">0:00–0:15</span><span>Влейте 95 г воды</span></li>
           <li><span class="time">0:40–0:50</span><span>Долейте 50 г до 145 г</span></li>
           <li><span class="time">1:20–1:30</span><span>Долейте 50 г до 195 г</span></li>
           <li><span class="time">2:30–2:45</span><span>Завершите заваривание</span></li>
-          </ol>
-        </div>
+        </ol>
       </details>
       <details class="group" open>
         <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 2 5-7"/></svg>Графики</summary>
@@ -175,16 +170,13 @@
       </summary>
       <details class="group" open>
         <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M9 2h6m-3 0v4m6 2 2-2"/></svg>Шаги</summary>
-        <div class="sheet">
-          <p class="note">Для дрипов, через которые вода проходит слишком быстро. Равномерно смочите кофе и подождите до 0:30. Затем лейте в центр.</p>
-          <ol role="list">
+        <ol class="sheet" role="list">
           <li><span class="time">0:00–0:05</span><span>Предсмачивание · 35 г</span></li>
           <li><span class="time">0:30–0:40</span><span>Долейте 60 г до 95 г</span></li>
           <li><span class="time">0:55–1:05</span><span>Долейте 50 г до 145 г</span></li>
           <li><span class="time">1:20–1:30</span><span>Долейте 50 г до 195 г</span></li>
           <li><span class="time">2:40–2:50</span><span>Завершите заваривание</span></li>
-          </ol>
-        </div>
+        </ol>
       </details>
       <details class="group" open>
         <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 2 5-7"/></svg>Графики</summary>
@@ -242,8 +234,7 @@
             "weight": 195
           }
         }
-      ],
-      "notes": "Лейте в центр. Между вливаниями дайте воде стечь. Не перемешивайте кофе."
+      ]
     },
     {
       "id": "01a2a1d6-7084-709f-99c4-36eb18163da8",
@@ -292,8 +283,7 @@
             "weight": 195
           }
         }
-      ],
-      "notes": "Для дрипов, через которые вода проходит слишком быстро. Равномерно смочите кофе и подождите до 0:30. Затем лейте в центр."
+      ]
     }
   ]
 }
